@@ -12,11 +12,11 @@ git remote add origin https://github.com/TU_USUARIO/anemia-check.git
 git push -u origin main
 ```
 
-## 2. Backend en Render
+## 2. Backend en Railway
 
-Crear un **Web Service** desde el repositorio de GitHub.
+Crear un proyecto en Railway desde el repositorio de GitHub.
 
-Render puede usar el archivo `render.yaml`. Variables importantes:
+Railway usara el archivo `railway.json`. Variables importantes:
 
 ```text
 NODE_ENV=production
@@ -26,17 +26,17 @@ MOCK_ANALYSIS=false
 GEMINI_API_KEY=tu_clave_de_gemini
 ```
 
-Cuando Render termine, la API quedara en una URL parecida a:
+Cuando Railway termine, la API quedara en una URL parecida a:
 
 ```text
-https://anemia-check-api.onrender.com/api
+https://anemia-check-api.up.railway.app/api
 ```
 
 Probar:
 
 ```text
-https://anemia-check-api.onrender.com/api/healthz
-https://anemia-check-api.onrender.com/api/catalogs
+https://anemia-check-api.up.railway.app/api/healthz
+https://anemia-check-api.up.railway.app/api/catalogs
 ```
 
 ## 3. Frontend en Vercel
@@ -48,7 +48,7 @@ Vercel usara `vercel.json`.
 Agregar esta variable de entorno:
 
 ```text
-EXPO_PUBLIC_API_URL=https://TU_BACKEND_RENDER.onrender.com/api
+EXPO_PUBLIC_API_URL=https://TU_BACKEND_RAILWAY.up.railway.app/api
 ```
 
 Despues desplegar. La app web quedara en una URL como:
