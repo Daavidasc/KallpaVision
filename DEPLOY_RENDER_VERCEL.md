@@ -29,14 +29,14 @@ GEMINI_API_KEY=tu_clave_de_gemini
 Cuando Railway termine, la API quedara en una URL parecida a:
 
 ```text
-https://anemia-check-api.up.railway.app/api
+https://anemia-check-api-production.up.railway.app/api
 ```
 
 Probar:
 
 ```text
-https://anemia-check-api.up.railway.app/api/healthz
-https://anemia-check-api.up.railway.app/api/catalogs
+https://anemia-check-api-production.up.railway.app/api/healthz
+https://anemia-check-api-production.up.railway.app/api/catalogs
 ```
 
 ## 3. Frontend en Vercel
@@ -48,7 +48,7 @@ Vercel usara `vercel.json`.
 Agregar esta variable de entorno:
 
 ```text
-EXPO_PUBLIC_API_URL=https://TU_BACKEND_RAILWAY.up.railway.app/api
+EXPO_PUBLIC_API_URL=https://anemia-check-api-production.up.railway.app/api
 ```
 
 Despues desplegar. La app web quedara en una URL como:
