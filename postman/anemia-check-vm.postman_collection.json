@@ -1,0 +1,52 @@
+{
+  "info": {
+    "_postman_id": "0d2c0863-cd93-41dd-a6a6-f7b88ac6f2d8",
+    "name": "AnemiaCheck VM",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/healthz",
+          "host": ["{{baseUrl}}"],
+          "path": ["healthz"]
+        }
+      }
+    },
+    {
+      "name": "Analizar y registrar",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patient\": {\n    \"dni\": \"12345678\",\n    \"fullName\": \"Paciente Demo\",\n    \"age\": 8,\n    \"sex\": \"F\",\n    \"phone\": \"999888777\",\n    \"district\": \"Lima\"\n  },\n  \"image\": \"{{imageBase64}}\",\n  \"mimeType\": \"image/jpeg\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/analyze",
+          "host": ["{{baseUrl}}"],
+          "path": ["analyze"]
+        }
+      }
+    },
+    {
+      "name": "Listar registros",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/records",
+          "host": ["{{baseUrl}}"],
+          "path": ["records"]
+        }
+      }
+    }
+  ]
+}

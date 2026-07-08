@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: anemia-check-api
+    env: node
+    plan: free
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @workspace/api-server run build
+    startCommand: pnpm --filter @workspace/api-server run start
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: KALLPAVISION_API_URL
+        value: http://68.211.73.197/kallpavision-api.php
+      - key: KALLPAVISION_SYNC
+        value: true
+      - key: MOCK_ANALYSIS
+        value: false
+      - key: GEMINI_API_KEY
+        sync: false
